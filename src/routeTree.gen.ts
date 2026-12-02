@@ -10,33 +10,167 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AdminRouteImport } from './routes/admin'
+import { Route as CarrinhoRouteImport } from './routes/carrinho'
+import { Route as ContaRouteImport } from './routes/conta'
+import { Route as DescubraRouteImport } from './routes/descubra'
+import { Route as EntrarRouteImport } from './routes/entrar'
+import { Route as EstilosRouteImport } from './routes/estilos'
+import { Route as ModaFemininaRouteImport } from './routes/moda-feminina'
+import { Route as ProdutosRouteImport } from './routes/produtos'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as ProdutoProdutoIdRouteImport } from './routes/produto.$produtoId'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AdminRoute = AdminRouteImport.update({
+  id: '/admin',
+  path: '/admin',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CarrinhoRoute = CarrinhoRouteImport.update({
+  id: '/carrinho',
+  path: '/carrinho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ContaRoute = ContaRouteImport.update({
+  id: '/conta',
+  path: '/conta',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DescubraRoute = DescubraRouteImport.update({
+  id: '/descubra',
+  path: '/descubra',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EntrarRoute = EntrarRouteImport.update({
+  id: '/entrar',
+  path: '/entrar',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const EstilosRoute = EstilosRouteImport.update({
+  id: '/estilos',
+  path: '/estilos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ModaFemininaRoute = ModaFemininaRouteImport.update({
+  id: '/moda-feminina',
+  path: '/moda-feminina',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutosRoute = ProdutosRouteImport.update({
+  id: '/produtos',
+  path: '/produtos',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ProdutoProdutoIdRoute = ProdutoProdutoIdRouteImport.update({
+  id: '/produto/$produtoId',
+  path: '/produto/$produtoId',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/conta': typeof ContaRoute
+  '/descubra': typeof DescubraRoute
+  '/entrar': typeof EntrarRoute
+  '/estilos': typeof EstilosRoute
+  '/moda-feminina': typeof ModaFemininaRoute
+  '/produtos': typeof ProdutosRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/produto/$produtoId': typeof ProdutoProdutoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/conta': typeof ContaRoute
+  '/descubra': typeof DescubraRoute
+  '/entrar': typeof EntrarRoute
+  '/estilos': typeof EstilosRoute
+  '/moda-feminina': typeof ModaFemininaRoute
+  '/produtos': typeof ProdutosRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/produto/$produtoId': typeof ProdutoProdutoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/admin': typeof AdminRoute
+  '/carrinho': typeof CarrinhoRoute
+  '/conta': typeof ContaRoute
+  '/descubra': typeof DescubraRoute
+  '/entrar': typeof EntrarRoute
+  '/estilos': typeof EstilosRoute
+  '/moda-feminina': typeof ModaFemininaRoute
+  '/produtos': typeof ProdutosRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/produto/$produtoId': typeof ProdutoProdutoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/admin'
+    | '/carrinho'
+    | '/conta'
+    | '/descubra'
+    | '/entrar'
+    | '/estilos'
+    | '/moda-feminina'
+    | '/produtos'
+    | '/reset-password'
+    | '/produto/$produtoId'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/admin'
+    | '/carrinho'
+    | '/conta'
+    | '/descubra'
+    | '/entrar'
+    | '/estilos'
+    | '/moda-feminina'
+    | '/produtos'
+    | '/reset-password'
+    | '/produto/$produtoId'
+  id:
+    | '__root__'
+    | '/'
+    | '/admin'
+    | '/carrinho'
+    | '/conta'
+    | '/descubra'
+    | '/entrar'
+    | '/estilos'
+    | '/moda-feminina'
+    | '/produtos'
+    | '/reset-password'
+    | '/produto/$produtoId'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AdminRoute: typeof AdminRoute
+  CarrinhoRoute: typeof CarrinhoRoute
+  ContaRoute: typeof ContaRoute
+  DescubraRoute: typeof DescubraRoute
+  EntrarRoute: typeof EntrarRoute
+  EstilosRoute: typeof EstilosRoute
+  ModaFemininaRoute: typeof ModaFemininaRoute
+  ProdutosRoute: typeof ProdutosRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
+  ProdutoProdutoIdRoute: typeof ProdutoProdutoIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +182,91 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/admin': {
+      id: '/admin'
+      path: '/admin'
+      fullPath: '/admin'
+      preLoaderRoute: typeof AdminRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/carrinho': {
+      id: '/carrinho'
+      path: '/carrinho'
+      fullPath: '/carrinho'
+      preLoaderRoute: typeof CarrinhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/conta': {
+      id: '/conta'
+      path: '/conta'
+      fullPath: '/conta'
+      preLoaderRoute: typeof ContaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/descubra': {
+      id: '/descubra'
+      path: '/descubra'
+      fullPath: '/descubra'
+      preLoaderRoute: typeof DescubraRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/entrar': {
+      id: '/entrar'
+      path: '/entrar'
+      fullPath: '/entrar'
+      preLoaderRoute: typeof EntrarRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/estilos': {
+      id: '/estilos'
+      path: '/estilos'
+      fullPath: '/estilos'
+      preLoaderRoute: typeof EstilosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/moda-feminina': {
+      id: '/moda-feminina'
+      path: '/moda-feminina'
+      fullPath: '/moda-feminina'
+      preLoaderRoute: typeof ModaFemininaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produtos': {
+      id: '/produtos'
+      path: '/produtos'
+      fullPath: '/produtos'
+      preLoaderRoute: typeof ProdutosRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/produto/$produtoId': {
+      id: '/produto/$produtoId'
+      path: '/produto/$produtoId'
+      fullPath: '/produto/$produtoId'
+      preLoaderRoute: typeof ProdutoProdutoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AdminRoute: AdminRoute,
+  CarrinhoRoute: CarrinhoRoute,
+  ContaRoute: ContaRoute,
+  DescubraRoute: DescubraRoute,
+  EntrarRoute: EntrarRoute,
+  EstilosRoute: EstilosRoute,
+  ModaFemininaRoute: ModaFemininaRoute,
+  ProdutosRoute: ProdutosRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
+  ProdutoProdutoIdRoute: ProdutoProdutoIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

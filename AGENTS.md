@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Architecture Rules
+
+- **Public catalog SSR**: Public catalog queries use `createServerFn` (`src/lib/catalog.functions.ts`) with a per-request publishable client and `apikey` shim so SSR works without touching browser storage.
+- **Cart & checkout atomicity**: Guest carts live in `localStorage` and merge on sign-in into `pedidos` (`status = 'carrinho'`) + `itens_pedido`; checkout runs through the `public.finalizar_pedido` RPC so price calculation, payment creation, and stock deduction are atomic.
+- **Admin RBAC**: Admin permissions live in `public.user_roles` checked via `public.has_role()` in RLS policies; never gate admin mutations only in client state.
